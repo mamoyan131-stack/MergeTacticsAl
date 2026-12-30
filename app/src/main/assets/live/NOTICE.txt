@@ -1,0 +1,24 @@
+Модели cards.onnx, elixir.onnx, clock.onnx, tower.onnx и основа units.onnx — из проекта Clash Royale Build-A-Bot
+(https://github.com/Pbatch/ClashRoyaleBuildABot, версия от 26.11.2026, лицензия MIT, текст рядом).
+cards_vec.txt — векторы картинок карт из того же проекта, записанные текстом; последние 15 строк посчитаны той же сетью по скриншотам коллекции автора приложения.
+
+Последние слои units.onnx («есть ли войско», «чьё оно», поправка к имени) обучены заново для этого приложения на размеченных
+кадрах Clash-Royale-Detection-Dataset (https://github.com/wty-yy/Clash-Royale-Detection-Dataset, автор wty-yy).
+Сами кадры в приложение не входят.
+
+find.onnx («где войска») и names.onnx («кто это», крупным планом) — свои сети этого приложения, обучены с нуля (tools/names) на кадрах и вырезках
+Clash-Royale-Detection-Dataset (автор wty-yy) и на записях боёв с телефона автора приложения. Чужих весов в них нет, самих кадров в приложении нет.
+
+smash.onnx — модель GolemSmash (файл model.onnx, https://huggingface.co/willyy5/GolemSmash, автор willyy5, лицензия MIT, текст в
+LICENSE-GolemSmash.txt). Файл не изменён, SHA-256 8553771c3d9bf231cba6f3b5c396ee3f4988f56d858e7ad414d32f3da4031514.
+smash_names.txt — номера карт и войск из описания внутри этой модели (tools/smash/names.py). Вид, в котором модель видит поле, взят из
+документации симулятора crforge (https://github.com/voonhous/crforge, Apache-2.0); его код в приложение не входит.
+
+decks.txt — какими колодами играют люди: 3007 колод и число боёв на каждую. Посчитано tools/decks/make.py по набору IL_Replay_1115
+(https://huggingface.co/datasets/A1A2CV3/IL_Replay_1115, Apache-2.0). Самих боёв и имён игроков в файле нет.
+
+master_hog.txt — настройки уровня «Мастер · Хог». С версии 0.43.1 ходы ему подсказывает smash.onnx (см. выше), решает просчёт этого приложения.
+top.onnx, top_names.txt — своя модель этого приложения, прежний подсказчик того же уровня (включается ключом by=top): обучена с нуля (tools/own, tools/hog) на ходах игроков из
+набора IL_Replay_1115 (Apache-2.0), проигранных в симуляторе crsim. Чужих весов в ней нет, самих боёв и имён игроков в приложении нет.
+
+Приложение не связано с Supercell и не одобрено Supercell. Правила Supercell запрещают ботов.
